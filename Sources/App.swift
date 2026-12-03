@@ -271,7 +271,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if CGPreflightScreenCaptureAccess() { self?.renderer?.showCard(OverlayState(tone: .warning, icon: "exclamationmark.triangle.fill", title: "Screen capture problem", message: msg), seconds: 8) } else { self?.permissionMissing() }
         }
         capture.ownWindowIDs = {
-            let ids = { NSApp.windows.map { CGWindowID($0.windowNumber) } }
+            let ids = { NSApp.windows.compactMap { CGWindowID(exactly: $0.windowNumber) } }
             return Thread.isMainThread ? ids() : DispatchQueue.main.sync(execute: ids)
         }
         capture.onStarted = { [weak self] in
